@@ -1,0 +1,4 @@
+# All lessons. Python 3.9 or newer.
+redis==7.0.1        # the stream client library (Valkey speaks the Redis protocol)
+requests>=2.31      # the S3M REST APIs
+certifi             # CA certificates (python.org builds on macOS have none)

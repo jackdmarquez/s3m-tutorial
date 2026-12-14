@@ -1,0 +1,33 @@
+# secrets: tokens and cluster credentials never go in this repo
+*.token
+*.token.prev
+*.hdr
+.env
+.env-*
+valkey-*.json
+.valkey-*.json
+.local/
+
+# staged third-party wheels (downloaded by scripts/get_wheels.sh)
+wheels/
+*.whl
+
+# python and OS
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+.DS_Store
+
+# results of lesson 07 copied back from the cluster
+results/
+.ipynb_checkpoints/
+internal/
+
+# author-only tooling and notes: not for attendees
+notebooks/build_notebooks.py
+slides/build_deck.py
+slides/potx2pptx.py
+slides/add_iri_slide.py
+slides/handson_marks.py
