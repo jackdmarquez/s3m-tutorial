@@ -31,3 +31,7 @@ slides/build_deck.py
 slides/potx2pptx.py
 slides/add_iri_slide.py
 slides/handson_marks.py
+
+# decks: only the PDFs are published
+*.pptx
+~$*

@@ -59,7 +59,7 @@ files, so nobody gets stuck switching. All risky cells (submit, create, delete) 
 
 ## One-hour talk
 
-`slides/s3m-tutorial-1h.pptx` (22 slides, minutes in the speaker notes). A talk with short demos, not hands-on. Suggested shape:
+`slides/s3m-tutorial-1h.pdf` (23 slides). A talk with short demos, not hands-on. Suggested shape:
 S3M, the IRI API and scope (slides 1-8, 16 min) · tokens (6 min) · jobs: JobSpec, a first job on Odo, **Lux** and Frontier queues (20 min) · streaming: architecture,
 five commands, groups and crash recovery (13 min) · certificate, data policy, clean-up (6 min) · questions (1-2 min). Demos to have ready: `token check`,
 a dry-run JobSpec, one Lux job submitted beforehand, and the crash-and-recover run on the local Redis (`scripts/local_redis.sh`). Pointing people to the
@@ -91,7 +91,7 @@ Tokens are the slowest part in any room: let people create them **the day before
 - [ ] For lesson 8: Odo accounts, project id, `ODO_SHARED_ROOT`, an allocation, teams, `scripts/get_wheels.sh` run once and the wheels shared (or each attendee runs it)
 - [ ] `https://s3m.olcf.ornl.gov/olcf/v1alpha/status` shows Odo `OPERATIONAL` and no downtime in the slot
 - [ ] Fallback ready: `brew install redis` for everybody, or the instructor's laptop as a Redis server on the room's network
-- [ ] Slides open on `slides/s3m-tutorial.pptx` (speaker notes have the timing and the common mistakes)
+- [ ] Slides open on `slides/s3m-tutorial.pdf`
 
 ## Common mistakes to watch for
 
