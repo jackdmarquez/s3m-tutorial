@@ -36,6 +36,8 @@ python -m s3m_mcp --print-config
 
 `--print-config` prints the settings for **this clone**, with absolute paths, for both clients below. Copy what it prints; do not type paths by hand.
 
+**Run these three commands in this order, with the virtual environment active.** The path it prints is the Python that runs the server: if it is the system Python (no `venv` in the path) or one without the packages, the client reports `CONNECTION_CLOSED`. `--print-config` warns on the screen when that is the case.
+
 ### Claude Code
 
 Run the `claude mcp add ...` line it printed, once. Then start `claude` in any folder and ask, for example:
@@ -70,6 +72,7 @@ The clusters' TLS certificate expired on 2026-10-07. `--print-config` already ad
 | Symptom | Fix |
 |---|---|
 | `ImportError` or `needs Python 3.10+` | Use Python 3.10 or newer for the venv, then `pip install -r requirements-mcp.txt` |
+| `CONNECTION_CLOSED` when the client starts the server | It is using a Python that lacks the packages (often the system Python). Activate the venv, `pip install -r requirements-mcp.txt`, remove the old entry (`claude mcp remove s3m-tutorial`) and add the one `--print-config` prints now |
 | The client says the server failed to start | Run `python -m s3m_mcp --print-config` again and paste what it prints: the paths must be absolute and point to your venv's Python |
 | A tool answers `no token file ...` | Store the token first (lesson 1): the server reads `~/.config/olcf/s3m-<enclave>.token` |
 | `no credentials file for cluster ...` | Create the cluster (lesson 4) or run `cluster_creds` for an existing one |

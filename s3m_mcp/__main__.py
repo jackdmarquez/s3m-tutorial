@@ -11,7 +11,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def check_python() -> list[str]:
+    """Problems that would make the client fail to start the server, found before you register it."""
+    problems = []
+    if sys.version_info < (3, 10):
+        problems.append(f"this Python is {sys.version_info.major}.{sys.version_info.minor}; the MCP server needs 3.10 or newer")
+    missing = [m for m in ("fastmcp", "redis", "requests") if __import__("importlib.util").util.find_spec(m) is None]
+    if missing:
+        problems.append(f"this Python lacks {', '.join(missing)}: run  pip install -r requirements-mcp.txt")
+    if sys.prefix == sys.base_prefix:
+        problems.append("you are not inside the tutorial's virtual environment (source venv/bin/activate), so the path below is the system Python")
+    return problems
+
+
 def print_config(cert_workaround: bool) -> None:
+    for line in check_python():
+        print(f"WARNING: {line}", file=sys.stderr)
     env = {"PYTHONPATH": str(ROOT)}
     if cert_workaround:
         env["REDIS_TLS_IGNORE_EXPIRY"] = "1"  # the clusters' certificate expired on 2026-10-07; skips ONLY the expiry date
