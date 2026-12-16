@@ -17,6 +17,10 @@ Drive OLCF's S3M with the client from the **s3m-tutorial** repository (`python -
 - **Streaming is Open enclave only** (Odo and the streaming service). Streaming in Moderate (Lux, Frontier) is not approved yet; do not attempt it or work around the client's refusal.
 - Placeholders in anything you write down: `abc123`, `<you>`. No tokens, credential files or project data in commits.
 
+## If the `s3m-tutorial` MCP server is connected
+
+Prefer its tools (`get_status`, `job_*`, `cluster_*`, `stream_*`) to the shell commands below; the rules above apply unchanged. Every change is a preview until `confirm=True`.
+
 ## Workflow: run a job
 
 1. `python -m s3m_client status`: is the system up? (public)

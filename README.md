@@ -48,6 +48,7 @@ Then open [docs/00-prerequisites.md](docs/00-prerequisites.md) and follow lesson
 ```
 SCOPE.md                what is approved and in, what is out and why
 s3m_client/             the client used by every lesson (documented: docs/client-reference.md)
+s3m_mcp/                optional MCP server: the same operations as tools for an AI agent (docs/mcp.md; Claude Code, Antigravity)
   auth.py                 find, read, store, check tokens (one per enclave)
   status.py               public status and downtimes (no token)
   iri.py                  jobs on Open and Moderate systems (IRI API v2)
@@ -66,7 +67,7 @@ slides/                 the presentation (full, 34 slides, and a 1-hour version)
 scripts/                prepare_workdir.sh (lessons 2, 3, 8), local_redis.sh (offline), get_wheels.sh (lesson 8)
 AGENTS.md, CLAUDE.md     rules and facts for AI coding agents that work in this repository
 skills/s3m/SKILL.md     a skill so your own agents can use S3M with this client (copy to ~/.claude/skills/s3m/)
-tests/                  automated tests of the client and a check of the notebooks (the client tests need redis-server)
+tests/                  automated tests of the client, the MCP server and a check of the notebooks (the client tests need redis-server)
 ```
 
 ## Rules that keep you out of trouble

@@ -25,6 +25,7 @@ If a person asked you to run the tutorial, use the client, or build on it, read 
 | Tokens (how to get, store, check) | [docs/01-tokens.md](docs/01-tokens.md) |
 | Errors and fixes | [docs/04-troubleshooting.md](docs/04-troubleshooting.md) |
 | The lessons | `lessons/NN_*/README.md` (terminal) and `notebooks/` (Jupyter) |
+| The MCP server (optional) | [docs/mcp.md](docs/mcp.md); code in `s3m_mcp/` |
 
 ## Commands you will use
 
@@ -35,7 +36,7 @@ python -m s3m_client --enclave moderate job queues --resource frontier   # the q
 python -m s3m_client --enclave open job whoami
 python -m s3m_client --enclave open job jobs --resource odo
 python -m s3m_client cluster list                             # streaming: Open only
-pytest tests                                                  # needs redis-server; 50 tests
+pytest tests                                                  # needs redis-server; the MCP tests need requirements-mcp.txt
 ```
 
 `--resource` may come before or after `job ...`. The lesson scripts (`lessons/02_first_job/submit_hello.py`, `lessons/08_job_on_odo/submit_job.py`) build the JobSpec and are dry runs without `--yes`.
@@ -56,3 +57,7 @@ pytest tests                                                  # needs redis-serv
 - Client in `s3m_client/`; keep it dependency-light (`redis`, `requests`, `certifi`). Add a test in `tests/` for every change (`tests/conftest.py` starts a local Redis that mimics a cluster's stream-only permissions).
 - Notebooks ship without outputs and never hold a token; keep every risky cell a dry run until its switch is flipped.
 - Run `pytest tests` before saying a change works, and say what you ran.
+
+## If the `s3m-tutorial` MCP server is connected
+
+Use its tools instead of the shell for the same operations (`get_status`, `job_*`, `cluster_*`, `stream_*`). Anything that changes something returns a **preview** until `confirm=True`: show the preview, say what it spends or changes, and confirm only after the user agrees to **that** action. The tools never return a token or a cluster password, and you must not look for them. Do not add tools that go beyond what the lessons teach (see SCOPE.md).

@@ -1,0 +1,3 @@
+# The MCP server (python -m s3m_mcp). Needs Python 3.10 or newer, on top of requirements.txt.
+-r requirements.txt
+fastmcp==4.1.6
